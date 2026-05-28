@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>سایت جامع دارالقرآن</title>
+<style>
+  :root {
+    --primary-blue: #007bff;
+    --secondary-blue: #0056b3;
+    --light-blue-1: #e6f7ff;
+    --light-blue-2: #b3e5fc;
+    --light-blue-3: #81d4fa;
+    --text-color: #333;
+    --white: #ffffff;
+    --accent-orange: #ff9800;
+    --accent-green: #28a745;
+    --error-red: #d32f2f;
+  }
+  body {
+    font-family: 'Tahoma', Geneva, Verdana, sans-serif;
+    background-color: var(--light-blue-1);
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  }
+  h1, h2, h3 {
+    text-align: center;
+    color: var(--secondary-blue);
+    margin-bottom: 20px;
+  }
+  h1 { font-size: 2.5em; }
+  h2 { font-size: 1.8em; }
+  h3 { font-size: 1.3em; }
+
+  /* Navigation Panels */
+  .nav-panels {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .panel {
+    flex: 1;
+    min-width: 250px;
+    padding: 30px 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--white);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+  }
+  .panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  .panel i { /* Font Awesome icons will go here */
+    font-size: 3em;
+    margin-bottom: 15px;
+    opacity: 0.9;
+  }
+  .panel h3 {
+    color: var(--white);
+    margin-bottom: 0;
+    font-size: 1.5em;
+  }
+  .panel-management { background-color: var(--primary-blue); }
+  .panel-teachers { background-color: var(--accent-green); }
+  .panel-students { background-color: var(--accent-orange); }
+
+  /* Login Forms Area */
+  .auth-section {
+    margin-top: 40px;
+    padding: 30px;
+    border: 1px solid var(--light-blue-2);
+    border-radius: 10px;
+    background-color: var(--light-blue-3);
+  }
+  .login-form {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid #e0f2f7;
+  }
+  .login-form h4 {
+    margin-top: 0;
+    color: var(--secondary-blue);
+    border-bottom: 1px solid var(--light-blue-2);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+  .login-form input[type="text"],
+  .login-form input[type="password"],
+  .login-form input[type="number"],
+  .login-form button {
+    display: block;
+    width: calc(100% - 20px);
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 1px solid #90caf9;
+    border-radius: 8px;
+    font-size: 1em;
+  }
+  .login-form button {
+    background-color: var(--primary-blue);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: none;
+  }
+  .login-form button:hover {
+    background-color: var(--secondary-blue);
+  }
+  .error-message {
+    color: var(--error-red);
+    font-size: 0.9em;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* Dashboard Area */
+  .dashboard-section {
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: var(--light-blue-2);
+    border: 1px solid var(--light-blue-3);
+  }
+  .dashboard-content {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid #e0f2f7;
+  }
+  .dashboard-content h3 {
+    text-align: right;
+    color: var(--primary-blue);
+    border-bottom: 1px solid var(--light-blue-2);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  /* Tables for Info */
+  .info-table, .student-table, .teacher-table, .admin-dashboard-table, .attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  .info-table th, .info-table td,
+  .student-table th, .student-table td,
+  .teacher-table th, .teacher-table td,
+  .admin-dashboard-table th, .admin-dashboard-table td,
+  .attendance-table th, .attendance-table td {
+    padding: 12px 10px;
+    border: 1px solid #e0f2f7;
+    text-align: right;
+  }
+  .info-table th,
+  .student-table th,
+  .teacher-table th,
+  .admin-dashboard-table th,
+  .attendance-table th {
+    background-color: var(--light-blue-3);
+    color: var(--secondary-blue);
+  }
+  .student-table td,
+  .teacher-table td,
+  .admin-dashboard-table td,
+  .attendance-table td {
+    background-color: var(--white);
+  }
+  .info-table td a, .student-table td a, .teacher-table td a {
+    color: var(--primary-blue);
+    text-decoration: none;
+  }
+  .info-table td a:hover, .student-table td a:hover, .teacher-table td a:hover {
+    text-decoration: underline;
+  }
+  .action-buttons button {
+    padding: 8px 12px;
+    margin: 0 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    border: none;
+  }
+  .edit-btn { background-color: var(--accent-orange); color: white; }
+  .delete-btn { background-color: var(--error-red); color: white; }
+  .view-btn { background-color: var(--primary-blue); color: white; }
+  .edit-btn:hover { background-color: #e68900; }
+  .delete-btn:hover { background-color: #c62828; }
+  .view-btn:hover { background-color: var(--secondary-blue); }
+
+  /* Specific Dashboard Styles */
+  .admin-dashboard-nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .admin-dashboard-nav button {
+    padding: 10px 20px;
+    background-color: var(--light-blue-3);
+    border: 1px solid var(--primary-blue);
+    color: var(--secondary-blue);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .admin-dashboard-nav button:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+  }
+  .admin-dashboard-nav button.active {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    font-weight: bold;
+  }
+
+  .return-button, .logout-button {
+    display: block;
+    width: 180px;
+    margin: 30px auto;
+    padding: 12px 15px;
+    background-color: var(--accent-orange);
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+    border: none;
+  }
+  .return-button:hover, .logout-button:hover {
+    background-color: #e68900;
+  }
+  .logout-button {
+      background-color: var(--error-red);
+      width: 150px;
+  }
+  .logout-button:hover {
+      background-color: #c62828;
+  }
+
+  .hidden { display: none; }
+  .main-title {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: var(--secondary-blue);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  }
+  .sub-title {
+    font-size: 1.4em;
+    color: var(--primary-blue);
+    margin-top: 10px;
+  }
+  .back-button {
+    display: inline-block;
+    margin-left: 15px;
+    padding: 8px 15px;
+    background-color: var(--secondary-blue);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+  }
+  .back-button:hover {
+    background-color: var(--primary-blue);
+  }
+  .attendance-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    align-items: center;
+  }
+  .attendance-controls select, .attendance-controls button {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #90caf9;
+  }
+  .attendance-controls button {
+    background-color: var(--accent-green);
+    color: white;
+    cursor: pointer;
+    border: none;
+  }
+  .attendance-controls button:hover {
+    background-color: #2e7d32;
+  }
+  .attendance-status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    display: inline-block;
+  }
+  .present { background-color: var(--accent-green); color: white; }
+  .absent { background-color: var(--error-red); color: white; }
+  .late { background-color: var(--accent-orange); color: white; }
+</style>
+<!-- Font Awesome for Icons (Optional, but recommended for nice icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+  <h2 class="main-title">دارالقرآن</h2>
+
+  <!-- Navigation Panels -->
+  <div id="nav-panels-container" class="nav-panels">
+    <div class="panel panel-management" onclick="showSection('login-management')">
+      <i class="fas fa-user-shield"></i>
+      <h3>مدیریت</h3>
+    </div>
+    <div class="panel panel-teachers" onclick="showSection('login-teachers')">
+      <i class="fas fa-chalkboard-teacher"></i>
+      <h3>دبیران</h3>
+    </div>
+    <div class="panel panel-students" onclick="showSection('login-students')">
+      <i class="fas fa-users"></i>
+      <h3>قرآن‌آموزان</h3>
+    </div>
+  </div>
+
+  <!-- Authentication Sections -->
+  <div id="login-management" class="auth-section hidden">
+    <button class="back-button" onclick="goBackToNav()">بازگشت</button>
+    <h2>ورود مدیریت</h2>
+    <div class="login-form">
+      <h4>نام کاربری و رمز عبور مدیریت</h4>
+      <input type="text" id="adminUsername" placeholder="نام کاربری" />
+      <input type="password" id="adminPassword" placeholder="رمز عبور" />
+      <button onclick="login('admin')">ورود</button>
+      <div id="adminError" class="error-message hidden"></div>
+    </div>
+  </div>
+
+  <div id="login-teachers" class="auth-section hidden">
+     <button class="back-button" onclick="goBackToNav()">بازگشت</button>
+    <h2>ورود دبیران</h2>
+    <div id="teacherLogins">
+      <!-- Teacher logins will be dynamically generated here -->
+    </div>
+    <div id="teacherError" class="error-message hidden"></div>
+  </div>
+
+  <div id="login-students" class="auth-section hidden">
+     <button class="back-button" onclick="goBackToNav()">بازگشت</button>
+    <h2>ورود قرآن‌آموزان</h2>
+    <div id="studentLogins">
+      <!-- Student logins will be dynamically generated here -->
+    </div>
+    <div id="studentError" class="error-message hidden"></div>
+  </div>
+
+  <!-- Dashboards -->
+  <div id="dashboard-management" class="dashboard-section hidden">
+    <button class="back-button" onclick="logout()">بازگشت به صفحه اصلی</button>
+    <h2 id="adminWelcome"></h2>
+    <div class="admin-dashboard-nav">
+      <button onclick="showAdminDashboard('overview')">نمای کلی</button>
+      <button onclick="showAdminDashboard('manage-students')">مدیریت قرآن‌آموزان</button>
+      <button onclick="showAdminDashboard('manage-teachers')">مدیریت دبیران</button>
+      <button onclick="showAdminDashboard('attendance')">حضور و غیاب</button>
+      <button onclick="showAdminDashboard('teacher-access')">دسترسی دبیران</button>
+    </div>
+    <div class="dashboard-content">
+      <div id="admin-overview">
+        <h3 class="sub-title">نمای کلی سیستم</h3>
+        <p>به پنل مدیریت خوش آمدید. از منو بالا می‌توانید به بخش‌های مختلف دسترسی پیدا کنید.</p>
+        <!-- Overview statistics can go here -->
+      </div>
+      <div id="admin-manage-students" class="hidden">
+        <h3 class="sub-title">مدیریت قرآن‌آموزان</h3>
+        <div class="action-buttons" style="margin-bottom: 15px;">
+          <button class="view-btn" onclick="promptForNewStudent()">افزودن قرآن‌آموز جدید</button>
+        </div>
+        <table class="admin-dashboard-table">
+          <thead>
+            <tr>
+              <th>نام</th>
+              <th>نام خانوادگی</th>
+              <th>سطح</th>
+              <th>دبیر</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody">
+            <!-- Student rows will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+      <div id="admin-manage-teachers" class="hidden">
+        <h3 class="sub-title">مدیریت دبیران</h3>
+         <div class="action-buttons" style="margin-bottom: 15px;">
+          <button class="view-btn" onclick="promptForNewTeacher()">افزودن دبیر جدید</button>
+        </div>
+        <table class="admin-dashboard-table">
+          <thead>
+            <tr>
+              <th>نام</th>
+              <th>نام خانوادگی</th>
+              <th>تعداد قرآن‌آموزان</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="teachersTableBody">
+            <!-- Teacher rows will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+      <div id="admin-attendance">
+        <h3 class="sub-title">گزارش حضور و غیاب کلی</h3>
+        <div class="attendance-controls">
+            <label for="attendanceDateAdmin">تاریخ:</label>
+            <input type="date" id="attendanceDateAdmin" class="attendance-date-picker">
+            <button onclick="loadAdminAttendance()">نمایش</button>
+        </div>
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th>نام قرآن‌آموز</th>
+              <th>دبیر</th>
+              <th>وضعیت</th>
+              <th>زمان ثبت</th>
+            </tr>
+          </thead>
+          <tbody id="adminAttendanceTableBody">
+            <!-- Admin attendance data will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+       <div id="admin-teacher-access" class="hidden">
+        <h3 class="sub-title">دسترسی دبیران</h3>
+        <p>این بخش امکان مشاهده اطلاعات و عملکرد دبیران را فراهم می‌کند.</p>
+        <!-- Teacher access details -->
+      </div>
+    </div>
+    <!-- <button class="logout-button" onclick="logout()">خروج</button> -->
+  </div>
+
+  <div id="dashboard-teachers" class="dashboard-section hidden">
+     <button class="back-button" onclick="logout()">بازگشت به صفحه اصلی</button>
+    <h2 id="teacherWelcome"></h2>
+    <div class="dashboard-content">
+      <h3 class="sub-title">مدیریت قرآن‌آموزان من</h3>
+      <table class="teacher-table">
+        <thead>
+          <tr>
+            <th>نام</th>
+            <th>نام خانوادگی</th>
+            <th>سطح فعلی</th>
+            <th>حضور و غیاب</th>
+            <th>کارنامه</th>
+          </tr>
+        </thead>
+        <tbody id="teacherStudentList">
+          <!-- Teacher's students will be loaded here -->
+        </tbody>
+      </table>
+      <h3 class="sub-title">ثبت حضور و غیاب</h3>
+      <div class="attendance-controls">
+        <label for="studentSelect">انتخاب قرآن‌آموز:</label>
+        <select id="studentSelect">
+            <option value="">-- لطفا انتخاب کنید --</option>
+            <!-- Student options will be loaded here -->
+        </select>
+        <label for="attendanceStatus">وضعیت:</label>
+        <select id="attendanceStatus">
+            <option value="present">حاضر</option>
+            <option value="absent">غایب</option>
+            <option value="late">تاخیر</option>
+        </select>
+        <button onclick="recordAttendance()">ثبت</button>
+      </div>
+      <div id="attendanceMessage" class="error-message hidden" style="margin-top: 10px;"></div>
+    </div>
+     <!-- <button class="logout-button" onclick="logout()">خروج</button> -->
+  </div>
+
+  <div id="dashboard-students" class="dashboard-section hidden">
+     <button class="back-button" onclick="logout()">بازگشت به صفحه اصلی</button>
+    <h2 id="studentWelcome"></h2>
+    <div class="dashboard-content">
+      <h3 class="sub-title">اطلاعات شما</h3>
+      <div id="studentUserInfo">
+        <!-- Student info table -->
+      </div>
+    </div>
+     <!-- <button class="logout-button" onclick="logout()">خروج</button> -->
+  </div>
+
+</div>
+
+<script>
+  // --- Data (Simulated) ---
+  const adminUser = { username: "admin", password: "123", name: "مدیر اصلی" };
+  let teachers = [
+    { id: 101, username: "teacher1", password: "t1", name: "محمد", lastName: "رضایی", students: [] },
+    { id: 102, username: "teacher2", password: "t2", name: "فاطمه", lastName: "احمدی", students: [] }
+  ];
+  let students = [
+    { id: 1, name: "علی", lastName: "حسینی", fatherName: "مهدی", age: 12, currentLevel: "مبتدی", currentPerformance: "در حال یادگیری", password: "123", transcriptLink: "/transcripts/ali.pdf", teacherId: 101 },
+    { id: 2, name: "مهدی", lastName: "علی‌پور", fatherName: "علی", age: 15, currentLevel: "متوسط", currentPerformance: "در حال تمرین", password: "456", transcriptLink: "/transcripts/mehdi.pdf", teacherId: 101 },
+    { id: 3, name: "زهرا", lastName: "محمدی", fatherName: "حسین", age: 10, currentLevel: "مقدماتی", currentPerformance: "خوب", password: "789", transcriptLink: "/transcripts/zahra.pdf", teacherId: 102 }
+  ];
+  let attendanceRecords = []; // Store attendance records
+
+  // --- DOM Elements ---
+  const navPanelsContainer = document.getElementById('nav-panels-container');
+  const authSections = document.querySelectorAll('.auth-section');
+  const dashboardSections = document.querySelectorAll('.dashboard-section');
+
+  // Admin elements
+  const adminWelcome = document.getElementById('adminWelcome');
+  const adminOverview = document.getElementById('admin-overview');
+  const adminManageStudents = document.getElementById('admin-manage-students');
+  const adminManageTeachers = document.getElementById('admin-manage-teachers');
+  const adminAttendance = document.getElementById('admin-attendance');
+  const adminTeacherAccess = document.getElementById('admin-teacher-access');
+  const studentsTableBody = document.getElementById('studentsTableBody');
+  const teachersTableBody = document.getElementById('teachersTableBody');
+  const adminAttendanceTableBody = document.getElementById('adminAttendanceTableBody');
+  const attendanceDateAdminPicker = document.getElementById('attendanceDateAdmin');
+
+  // Teacher elements
+  const teacherWelcome = document.getElementById('teacherWelcome');
+  const teacherStudentList = document.getElementById('teacherStudentList');
+  const studentSelect = document.getElementById('studentSelect');
+  const attendanceStatusSelect = document.getElementById('attendanceStatus');
+  const attendanceMessage = document.getElementById('attendanceMessage');
+
+  // Student elements
+  const studentWelcome = document.getElementById('studentWelcome');
+  const studentUserInfo = document.getElementById('studentUserInfo');
+
+  // Error message divs
+  const adminError = document.getElementById('adminError');
+  const teacherError = document.getElementById('teacherError');
+  const studentError = document.getElementById('studentError');
+
+  // --- Initialization ---
+  function initialize() {
+    // Hide all dashboards and auth sections initially
+    dashboardSections.forEach(section => section.classList.add('hidden'));
+    authSections.forEach(section => section.classList.add('hidden'));
+    navPanelsContainer.classList.remove('hidden'); // Show navigation panels
+
+    // Set default date for attendance picker
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    attendanceDateAdminPicker.value = `${year}-${month}-${day}`;
+
+    // Populate teacher login forms
+    const teacherLoginsDiv = document.getElementById('teacherLogins');
+    teachers.forEach(teacher => {
+      teacherLoginsDiv.innerHTML += `
+        <div class="login-form">
+          <h4>${teacher.name} ${teacher.lastName}</h4>
+          <input type="password" placeholder="رمز عبور" id="teacherPass_${teacher.id}" />
+          <button onclick="login('teacher', ${teacher.id})">ورود</button>
+        </div>
+      `;
+    });
+
+    // Populate student login forms
+    const studentLoginsDiv = document.getElementById('studentLogins');
+    students.forEach(student => {
+      studentLoginsDiv.innerHTML += `
+        <div class="login-form">
+          <h4>${student.name} ${student.lastName}</h4>
+          <input type="password" placeholder="رمز عبور" id="studentPass_${student.id}" />
+          <button onclick="login('student', ${student.id})">ورود</button>
+        </div>
+      `;
+    });
+    loadAdminTables();
+  }
+
+  // --- Navigation and Section Switching ---
+  function showSection(sectionId) {
+    authSections.forEach(section => section.classList.add('hidden'));
+    document.getElementById(sectionId)?.classList.remove('hidden');
+    navPanelsContainer.classList.add('hidden'); // Hide nav panels once a section is selected
+  }
+
+  function showAdminDashboard(dashboardId) {
+    const dashboardContentDivs = document.querySelectorAll('#dashboard-management .dashboard-content > div');
+    dashboardContentDivs.forEach(div => div.classList.add('hidden'));
+
+    document.getElementById(`admin-${dashboardId}`)?.classList.remove('hidden');
+
+    // Highlight active button
+    document.querySelectorAll('.admin-dashboard-nav button').forEach(button => button.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  function goBackToNav() {
+    dashboardSections.forEach(section => section.classList.add('hidden'));
+    authSections.forEach(section => section.classList.add('hidden')); // Ensure all auth sections are hidden
+    navPanelsContainer.classList.remove('hidden'); // Show navigation panels
+    // Clear password fields and error messages from all login forms
+    document.querySelectorAll('.login-form input[type="text"], .login-form input[type="password"], .login-form input[type="number"]').forEach(input => input.value = '');
+    document.querySelectorAll('.error-message').forEach(msg => msg.classList.add('hidden'));
+  }
+
+  // --- Authentication ---
+  function login(userType, userId = null) {
+    let loggedInUser = null;
+    let errorMessageDiv = null;
+
+    if (userType === 'admin') {
+      const usernameInput = document.getElementById('adminUsername');
+      const passwordInput = document.getElementById('adminPassword');
+      errorMessageDiv = document.getElementById('adminError');
+      if (usernameInput.value === adminUser.username && passwordInput.value === adminUser.password) {
+        loggedInUser = { ...adminUser, type: 'admin' };
+      }
+    } else if (userType === 'teacher') {
+      const passwordInput = document.getElementById(`teacherPass_${userId}`);
+      errorMessageDiv = document.getElementById('teacherError');
+      const teacher = teachers.find(t => t.id === userId);
+      if (teacher && passwordInput.value === teacher.password) {
+        loggedInUser = { ...teacher, type: 'teacher' };
+      }
+    } else if (userType === 'student') {
+      const passwordInput = document.getElementById(`studentPass_${userId}`);
+      errorMessageDiv = document.getElementById('studentError');
+      const student = students.find(s => s.id === userId);
+      if (student && passwordInput.value === student.password) {
+        loggedInUser = { ...student, type: 'student' };
+      }
+    }
+
+    if (loggedInUser) {
+      errorMessageDiv?.classList.add('hidden');
+      displayDashboard(loggedInUser);
+      authSections.forEach(section => section.classList.add('hidden'));
+      document.getElementById(`dashboard-${userType}${loggedInUser.id ? '-' + loggedInUser.id : ''}`).classList.remove('hidden');
+      navPanelsContainer.classList.add('hidden'); // Hide nav panels after login
+    } else {
+      if (errorMessageDiv) {
+        errorMessageDiv.textContent = "نام کاربری/رمز عبور یا اطلاعات وارد شده صحیح نیست.";
+        errorMessageDiv.classList.remove('hidden');
+      }
+      // Clear password fields
+      if (userType === 'admin') {
+        document.getElementById('adminPassword').value = '';
+      } else if (userType === 'teacher') {
+        document.getElementById(`teacherPass_${userId}`).value = '';
+      } else if (userType === 'student') {
+        document.getElementById(`studentPass_${userId}`).value = '';
+      }
+    }
+  }
+
+  function logout() {
+    dashboardSections.forEach(section => section.classList.add('hidden'));
+    navPanelsContainer.classList.remove('hidden'); // Show navigation panels on logout
+    // Clear password fields and error messages from all login forms
+    document.querySelectorAll('.login-form input[type="text"], .login-form input[type="password"], .login-form input[type="number"]').forEach(input => input.value = '');
+    document.querySelectorAll('.error-message').forEach(msg => msg.classList.add('hidden'));
+  }
+
+  // --- Dashboard Display ---
+  function displayDashboard(user) {
+    if (user.type === 'admin') {
+      adminWelcome.textContent = `خوش آمدید، ${user.name}!`;
+      showAdminDashboard('overview'); // Default view for admin
+    } else if (user.type === 'teacher') {
+      teacherWelcome.textContent = `خوش آمدید، ${user.name} ${user.lastName}!`;
+      loadTeacherStudentList(user);
+      populateTeacherStudentSelect(user);
+      loadAdminAttendance(); // Load today's attendance by default for the teacher
+    } else if (user.type === 'student') {
+      studentWelcome.textContent = `خوش آمدید، ${user.name} ${user.lastName}!`;
+      displayStudentInfo(user);
+    }
+  }
+
+  function loadTeacherStudentList(teacher) {
+    const studentsForTeacher = students.filter(s => s.teacherId === teacher.id);
+    const tableBody = document.getElementById('teacherStudentList');
+    tableBody.innerHTML = ''; // Clear existing rows
+
+    studentsForTeacher.forEach(student => {
+      const row = tableBody.insertRow();
+      row.innerHTML = `
+        <td>${student.name}</td>
+        <td>${student.lastName}</td>
+        <td>${student.currentLevel}</td>
+        <td><button class="view-btn" onclick="viewStudentAttendance(${student.id})">ثبت/مشاهده</button></td>
+        <td><a href="${student.transcriptLink}" target="_blank">مشاهده</a></td>
+      `;
+    });
+  }
+
+  function populateTeacherStudentSelect(teacher) {
+    const selectElement = document.getElementById('studentSelect');
+    selectElement.innerHTML = '<option value="">-- لطفا انتخاب کنید --</option>'; // Reset options
+    const studentsForTeacher = students.filter(s => s.teacherId === teacher.id);
+    studentsForTeacher.forEach(student => {
+      const option = document.createElement('option');
+      option.value = student.id;
+      option.textContent = `${student.name} ${student.lastName}`;
+      selectElement.appendChild(option);
+    });
+  }
+
+  function viewStudentAttendance(studentId) {
+      // This function can be expanded to show a modal or navigate to a detailed attendance view for the selected student.
+      // For now, we can select the student in the dropdown for the teacher.
+      const selectElement = document.getElementById('studentSelect');
+      selectElement.value = studentId;
+      alert(`دانش‌آموز ${students.find(s => s.id === studentId)?.name} برای ثبت حضور و غیاب انتخاب شد.`);
+  }
+
+  function recordAttendance() {
+      const selectedStudentId = document.getElementById('studentSelect').value;
+      const status = document.getElementById('attendanceStatus').value;
+      const currentTeacherId = getCurrentLoggedInUserId('teacher'); // Assumes you have a way to get the current logged-in teacher's ID
+
+      if (!selectedStudentId) {
+          showAttendanceMessage("لطفا یک قرآن‌آموز را انتخاب کنید.", 'error');
+          return;
+      }
+      if (!currentTeacherId) {
+          showAttendanceMessage("خطا: دبیر وارد شده نامعتبر است.", 'error');
+          return;
+      }
+
+      const student = students.find(s => s.id === parseInt(selectedStudentId));
+      const teacher = teachers.find(t => t.id === currentTeacherId);
+
+      if (!student || !teacher) {
+          showAttendanceMessage("خطا در یافتن دانش‌آموز یا دبیر.", 'error');
+          return;
+      }
+
+      const now = new Date();
+      const dateString = now.toISOString().split('T')[0]; // YYYY-MM-DD
+      const timeString = now.toTimeString().split(' ')[0]; // HH:MM:SS
+
+      const newRecord = {
+          studentId: parseInt(selectedStudentId),
+          teacherId: currentTeacherId,
+          date: dateString,
+          time: timeString,
+          status: status
+      };
+
+      // Check if record for today already exists for this student
+      const existingRecordIndex = attendanceRecords.findIndex(rec =>
+          rec.studentId === newRecord.studentId && rec.date === newRecord.date
+      );
+
+      if (existingRecordIndex !== -1) {
+          // Update existing record
+          attendanceRecords[existingRecordIndex] = newRecord;
+      } else {
+          // Add new record
+          attendanceRecords.push(newRecord);
+      }
+
+      showAttendanceMessage(`وضعیت '${getStatusText(status)}' برای ${student.name} ${student.lastName} ثبت شد.`, 'success');
+      loadTeacherStudentList(teacher); // Refresh the list to show potential updates
+      loadAdminAttendance(); // Refresh admin view as well
+  }
+
+  function getStatusText(status) {
+      switch (status) {
+          case 'present': return 'حاضر';
+          case 'absent': return 'غایب';
+          case 'late': return 'تاخیر';
+          default: return status;
+      }
+  }
+
+  function getStatusColorClass(status) {
+      switch (status) {
+          case 'present': return 'present';
+          case 'absent': return 'absent';
+          case 'late': return 'late';
+          default: return '';
+      }
+  }
+
+  function showAttendanceMessage(message, type) {
+      attendanceMessage.textContent = message;
+      attendanceMessage.classList.remove('hidden', 'success', 'error'); // Clear previous classes
+      if (type === 'success') {
+          attendanceMessage.classList.add('success');
+      } else {
+          attendanceMessage.classList.add('error');
+      }
+      attendanceMessage.classList.remove('hidden');
+      // Automatically hide the message after a few seconds
+      setTimeout(() => {
+          attendanceMessage.classList.add('hidden');
+      }, 5000);
+  }
+
+  function displayStudentInfo(student) {
+    const tableBody = document.getElementById('studentUserInfo');
+    tableBody.innerHTML = `
+      <table class="info-table">
+        <tr><th>نام</th><td>${student.name}</td></tr>
+        <tr><th>نام خانوادگی</th><td>${student.lastName}</td></tr>
+        <tr><th>سن</th><td>${student.age}</td></tr>
+        <tr><th>نام پدر</th><td>${student.fatherName}</td></tr>
+        <tr><th>سطح فعلی</th><td>${student.currentLevel}</td></tr>
+        <tr><th>عملکرد فعلی</th><td>${student.currentPerformance}</td></tr>
+        <tr><th>کارنامه</th><td><a href="${student.transcriptLink}" target="_blank">مشاهده</a></td></tr>
+        <tr><th>رمز عبور</th><td>********</td></tr>
+      </table>
+    `;
+  }
+
+  // --- Admin Dashboard Functions ---
+  function loadAdminTables() {
+    loadStudentsTable();
+    loadTeachersTable();
+  }
+
+  function loadStudentsTable() {
+    studentsTableBody.innerHTML = '';
+    students.forEach(student => {
+      const teacher = teachers.find(t => t.id === student.teacherId);
+      const teacherName = teacher ? `${teacher.name} ${teacher.lastName}` : 'اختصاص نیافته';
+      const row = studentsTableBody.insertRow();
+      row.innerHTML = `
+        <td>${student.name}</td>
+        <td>${student.lastName}</td>
+        <td>${student.currentLevel}</td>
+        <td>${teacherName}</td>
+        <td class="action-buttons">
+          <button class="edit-btn" onclick="editStudent(${student.id})">ویرایش</button>
+          <button class="delete-btn" onclick="deleteStudent(${student.id})">حذف</button>
+        </td>
+      `;
+    });
+  }
+
+  function loadTeachersTable() {
+    teachersTableBody.innerHTML = '';
+    teachers.forEach(teacher => {
+      const studentCount = students.filter(s => s.teacherId === teacher.id).length;
+      const row = teachersTableBody.insertRow();
+      row.innerHTML = `
+        <td>${teacher.name}</td>
+        <td>${teacher.lastName}</td>
+        <td>${studentCount}</td>
+        <td class="action-buttons">
+          <button class="edit-btn" onclick="editTeacher(${teacher.id})">ویرایش</button>
+          <button class="delete-btn" onclick="deleteTeacher(${teacher.id})">حذف</button>
+        </td>
+      `;
+    });
+  }
+
+  function loadAdminAttendance() {
+      const selectedDate = attendanceDateAdminPicker.value;
+      adminAttendanceTableBody.innerHTML = ''; // Clear existing
+
+      const filteredRecords = attendanceRecords.filter(record => record.date === selectedDate);
+
+      filteredRecords.forEach(record => {
+          const student = students.find(s => s.id === record.studentId);
+          const teacher = teachers.find(t => t.id === record.teacherId);
+
+          if (!student || !teacher) return; // Skip if student or teacher not found
+
+          const row = adminAttendanceTableBody.insertRow();
+          row.innerHTML = `
+              <td>${student.name} ${student.lastName}</td>
+              <td>${teacher.name} ${teacher.lastName}</td>
+              <td><span class="attendance-status ${getStatusColorClass(record.status)}">${getStatusText(record.status)}</span></td>
+              <td>${record.time}</td>
+          `;
+      });
+  }
+
+  function promptForNewStudent() {
+    const name = prompt("نام قرآن‌آموز:");
+    if (!name) return;
+    const lastName = prompt("نام خانوادگی:");
+    if (!lastName) return;
+    const level = prompt("سطح فعلی:");
+    if (!level) return;
+    const teacherOptions = teachers.map(t => `${t.name} ${t.lastName} (ID: ${t.id})`).join('\n');
+    const teacherIdInput = prompt(`شناسه دبیر:\n${teacherOptions}`);
+    if (teacherIdInput === null) return; // User cancelled
+    const teacherId = parseInt(teacherIdInput);
+    if (isNaN(teacherId) || !teachers.some(t => t.id === teacherId)) {
+        alert("شناسه دبیر نامعتبر است.");
+        return;
+    }
+
+    const newStudent = {
+      id: Date.now(), // Simple ID generation
+      name: name,
+      lastName: lastName,
+      fatherName: prompt("نام پدر:") || "",
+      age: parseInt(prompt("سن:") || "0"),
+      currentLevel: level,
+      currentPerformance: prompt("عملکرد فعلی:") || "",
+      password: prompt("رمز عبور پیش‌فرض (ساده):") || "123",
+      transcriptLink: "#",
+      teacherId: teacherId
+    };
+    students.push(newStudent);
+    loadStudentsTable();
+  }
+
+  function editStudent(studentId) {
+    const studentIndex = students.findIndex(s => s.id === studentId);
+    if (studentIndex === -1) return;
+    const student = students[studentIndex];
+
+    const name = prompt("نام قرآن‌آموز:", student.name);
+    if (name === null) return; // User cancelled
+    const lastName = prompt("نام خانوادگی:", student.lastName);
+    if (lastName === null) return;
+    const level = prompt("سطح فعلی:", student.currentLevel);
+    if (level === null) return;
+    const teacherOptions = teachers.map(t => `${t.name} ${t.lastName} (ID: ${t.id})`).join('\n');
+    const teacherIdInput = prompt(`شناسه دبیر:\n${teacherOptions}`, student.teacherId);
+    if (teacherIdInput === null) return; // User cancelled
+    const teacherId = parseInt(teacherIdInput);
+     if (isNaN(teacherId) || !teachers.some(t => t.id === teacherId)) {
+        alert("شناسه دبیر نامعتبر است.");
+        return;
+    }
+
+    students[studentIndex] = {
+      ...student,
+      name: name || student.name,
+      lastName: lastName || student.lastName,
+      currentLevel: level || student.currentLevel,
+      teacherId: teacherId || student.teacherId,
+      // Add prompts for other fields if needed
+    };
+    loadStudentsTable();
+    // If the current user is admin and viewing the student list, refresh the student select dropdown in teacher dashboard if it's open
+    const currentLoggedInUser = getCurrentLoggedInUser();
+    if(currentLoggedInUser && currentLoggedInUser.type === 'teacher') {
+        populateTeacherStudentSelect(currentLoggedInUser);
+    }
+  }
+
+  function deleteStudent(studentId) {
+    if (confirm("آیا از حذف این قرآن‌آموز مطمئن هستید؟")) {
+      students = students.filter(s => s.id !== studentId);
+      attendanceRecords = attendanceRecords.filter(rec => rec.studentId !== studentId); // Remove related attendance records
+      loadStudentsTable();
+      // Refresh teacher dashboard if the logged-in user is a teacher whose student list might be affected
+      const currentUser = getCurrentLoggedInUser();
+      if (currentUser && currentUser.type === 'teacher' && students.some(s => s.teacherId === currentUser.id)) {
+          loadTeacherStudentList(currentUser);
+          populateTeacherStudentSelect(currentUser);
+      }
+    }
+  }
+
+   function promptForNewTeacher() {
+    const name = prompt("نام دبیر:");
+    if (!name) return;
+    const lastName = prompt("نام خانوادگی:");
+    if (!lastName) return;
+    const username = prompt("نام کاربری (برای ورود):");
+    if (!username) return;
+    const password = prompt("رمز عبور پیش‌فرض:");
+    if (!password) return;
+
+    const newTeacher = {
+      id: Date.now(), // Simple ID generation
+      username: username,
+      password: password,
+      name: name,
+      lastName: lastName,
+      students: []
+    };
+    teachers.push(newTeacher);
+    loadTeachersTable();
+  }
+
+   function editTeacher(teacherId) {
+    const teacherIndex = teachers.findIndex(t => t.id === teacherId);
+    if (teacherIndex === -1) return;
+    const teacher = teachers[teacherIndex];
+
+    const name = prompt("نام دبیر:", teacher.name);
+    if (name === null) return;
+    const lastName = prompt("نام خانوادگی:", teacher.lastName);
+    if (lastName === null) return;
+    const username = prompt("نام کاربری:", teacher.username);
+    if (username === null) return;
+    const password = prompt("رمز عبور:", teacher.password);
+    if (password === null) return;
+
+    teachers[teacherIndex] = {
+      ...teacher,
+      name: name || teacher.name,
+      lastName: lastName || teacher.lastName,
+      username: username || teacher.username,
+      password: password || teacher.password
+    };
+    loadTeachersTable();
+    // Refresh teacher dashboard if the logged-in user is this teacher
+    const currentUser = getCurrentLoggedInUser();
+    if (currentUser && currentUser.type === 'teacher' && currentUser.id === teacherId) {
+        teacherWelcome.textContent = `خوش آمدید، ${name} ${lastName}!`;
+        loadTeacherStudentList(teachers[teacherIndex]); // Refresh list with updated teacher info if needed
+    }
+  }
+
+  function deleteTeacher(teacherId) {
+    if (confirm("آیا از حذف این دبیر و تخصیص مجدد دانش‌آموزانش مطمئن هستید؟")) {
+      // Reassign students if any
+      students.forEach(student => {
+        if (student.teacherId === teacherId) {
+          student.teacherId = null; // Or assign to another teacher
+        }
+      });
+      teachers = teachers.filter(t => t.id !== teacherId);
+      attendanceRecords = attendanceRecords.filter(rec => rec.teacherId !== teacherId); // Remove related attendance records
+      loadTeachersTable();
+      loadStudentsTable(); // Refresh students table as teacher assignment might change
+
+      // If the logged-in user was this teacher, force logout
+      const currentUser = getCurrentLoggedInUser();
+      if (currentUser && currentUser.type === 'teacher' && currentUser.id === teacherId) {
+          logout();
+      }
+    }
+  }
+
+  // --- Helper Functions ---
+  function getCurrentLoggedInUser() {
+      // This is a simplified way to get the logged-in user. In a real app, you'd manage this more robustly.
+      const currentDashboard = Array.from(dashboardSections).find(section => !section.classList.contains('hidden'));
+      if (!currentDashboard) return null;
+
+      if (currentDashboard.id === 'dashboard-management') return adminUser; // Assuming admin is always logged in when this is visible
+      if (currentDashboard.id.startsWith('dashboard-teachers')) {
+          const teacherId = parseInt(currentDashboard.id.split('-').pop());
+          return teachers.find(t => t.id === teacherId);
+      }
+      if (currentDashboard.id.startsWith('dashboard-students')) {
+          const studentId = parseInt(currentDashboard.id.split('-').pop());
+          return students.find(s => s.id === studentId);
+      }
+      return null;
+  }
+
+  function getCurrentLoggedInUserId(userType) {
+      const user = getCurrentLoggedInUser();
+      if (user && user.type === userType) {
+          return user.id || user.username; // Return ID for teacher/student, username for admin if needed
+      }
+      return null;
+  }
+
+  // --- Start the application ---
+  document.addEventListener('DOMContentLoaded', initialize);
+</script>
+
+</body>
+</html>
